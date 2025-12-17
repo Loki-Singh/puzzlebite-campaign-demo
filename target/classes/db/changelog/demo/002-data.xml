@@ -1,0 +1,70 @@
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+ <changeSet id="data" author="pb">
+  <insert tableName="venues">
+   <column name="id" valueNumeric="1"/>
+   <column name="name" value="Cafe Pune"/>
+   <column name="city" value="PUNE"/>
+  </insert>
+     <insert tableName="venues">
+         <column name="id" valueNumeric="2"/>
+         <column name="name" value="Cafe Mumbai"/>
+         <column name="city" value="MUMBAI"/>
+     </insert>
+  <insert tableName="offers">
+   <column name="id" valueNumeric="10"/>
+   <column name="title" value="Solve n Save"/>
+   <column name="base_price" valueNumeric="40"/>
+  </insert>
+  <insert tableName="campaign">
+   <column name="id" valueNumeric="1"/>
+   <column name="name" value="Early Bird Pune"/>
+   <column name="dimension" value="USER_OFFER_PRICE"/>
+   <column name="discount_percentage" valueNumeric="25"/>
+   <column name="priority" valueNumeric="10"/>
+   <column name="status" value="ENABLED"/>
+  </insert>
+     <insert tableName="campaign">
+         <column name="id" valueNumeric="2"/>
+         <column name="name" value="Early Bird Mumbai"/>
+         <column name="dimension" value="USER_OFFER_PRICE"/>
+         <column name="discount_percentage" valueNumeric="50"/>
+         <column name="priority" valueNumeric="10"/>
+         <column name="status" value="ENABLED"/>
+     </insert>
+     <insert tableName="campaign">
+         <column name="id" valueNumeric="3"/>
+         <column name="name" value="HAPPY HOUR"/>
+         <column name="dimension" value="USER_OFFER_PRICE"/>
+         <column name="discount_percentage" valueNumeric="10"/>
+         <column name="priority" valueNumeric="15"/>
+         <column name="status" value="ENABLED"/>
+     </insert>
+  <insert tableName="campaign_rule">
+   <column name="campaign_id" valueNumeric="1"/>
+   <column name="rule_type" value="CITY"/>
+   <column name="rule_value" value="PUNE"/>
+  </insert>
+     <insert tableName="campaign_rule">
+         <column name="campaign_id" valueNumeric="2"/>
+         <column name="rule_type" value="CITY"/>
+         <column name="rule_value" value="MUMBAI"/>
+     </insert>
+     <insert tableName="campaign_rule">
+         <column name="campaign_id" valueNumeric="3"/>
+         <column name="rule_type" value="TIME_RANGE"/>
+         <column name="rule_value" value="07:00|09:00"/>
+     </insert>
+     <insert tableName="campaign_rule">
+         <column name="campaign_id" valueNumeric="3"/>
+         <column name="rule_type" value="CITY"/>
+         <column name="rule_value" value="PUNE"/>
+     </insert>
+
+ </changeSet>
+</databaseChangeLog>

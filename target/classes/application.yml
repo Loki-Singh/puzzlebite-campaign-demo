@@ -1,0 +1,27 @@
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:puzzlebite;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate.ddl-auto: update
+    show-sql: true
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+  h2.console.enabled: true
+
+
+logging:
+  level:
+    root=INFO:
+  file:
+    name: name=/opt/myapp/logs/application.log
+
+
+  logback:
+    rolling policy:
+      file-name-pattern: rolling-file-name=/opt/myapp/logs/application-%d{yyyy-MM-dd}.%i.log.gz
+server.port: 8080
